@@ -28,7 +28,7 @@ The oxbow is a meander the river left behind (dashed yellow). Its floor lies bel
 
 ![Number of years in which the river reached each spot](outputs/how_often.png)
 
-This map counts the years, from 1967 to 2026, in which the simulated river reached each spot on at least one day. It is meant for people who look after the park or plant in it. It uses daily mean flows, so short peaks are missed. It does not show depth, timing, or how long the water stays, which also matter to cottonwood and willow, so it is not a map of where to plant.
+This map counts the years, from 1967 to 2026, in which the simulated river reached each spot on at least one day. I hope it is useful for people who look after the park or plant in it. It uses daily mean flows, so short peaks are missed. It does not show depth, timing, or how long the water stays, which also matter to cottonwood and willow, so it is not a map of where to plant.
 
 The grid behind it is [`outputs/years_reached.tif`](outputs/years_reached.tif): the number of years in each 1 m cell, from 0 (never) to 60 (the river channel), in EPSG:2955.
 
