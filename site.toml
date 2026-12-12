@@ -1,0 +1,55 @@
+# Boothman's Oxbow Provincial Park, Kettle River, 3 km east of Grand Forks, BC. All coordinates NAD83(CSRS) / UTM 11N (EPSG:2955).
+# All levels are metres above the CGVD2013 geoid. For another site, see "For another site" in README.md.
+
+[terrain]
+window = [399900, 5428900, 402300, 5430500]   # xmin, ymin, xmax, ymax
+bucket = "https://nrs.objectstore.gov.bc.ca/gdwuts/"
+ground = "082/082e/2025/dem/bc_082e009_1_"     # 2025 bare-earth tiles; those that touch the window are used
+surface = "082/082e/2025/dsm/bc_082e009_1_"    # 2025 surface (treetops and roofs)
+
+[river]
+below = 502.2            # river cells lie below this level (m)
+# Centreline digitized from the 2025 lidar, upstream to downstream
+centreline = [[399900, 5429270], [400060, 5429270], [400230, 5429400], [400330, 5429540], [400400, 5429660], [400470, 5429750],
+  [400560, 5429780], [400660, 5429740], [400780, 5429640], [400870, 5429500], [400960, 5429490], [401050, 5429560],
+  [401130, 5429710], [401230, 5429900], [401330, 5429960], [401400, 5429900], [401440, 5429720], [401540, 5429450],
+  [401680, 5429290], [401830, 5429250], [402000, 5429360], [402180, 5429540], [402300, 5429600]]
+
+[wetland]
+outline = [[401095, 5430120], [401085, 5429935], [401050, 5429890], [400990, 5429810], [400745, 5429730], [400700, 5429790],
+  [400600, 5429990], [400540, 5430050], [400560, 5430200], [400700, 5430310], [400860, 5430290], [401000, 5430150]]
+ring = [400750, 5430260]   # a point on the floor of the old channel
+
+[map]
+view = [400300, 401760, 5429260, 5430330]  # xmin, xmax, ymin, ymax
+years = [1997, 2006, 2017, 2018, 2020, 2021, 2022, 2023, 2024, 2025, 2026]  # peaks marked on the gauge: the last seven, and the largest since 1997
+
+[low_water]
+flow_m3s = 34              # Granby + Kettle near Ferry on 4 July 2025, the first day the lidar was flown
+
+# Levels read from sheet 4 of 7, "Floodplain Mapping of the Kettle River, Carson to Cascade Falls" (NHC for the RDKB,
+# 13 March 2023). `at` is where the isoline crosses the river. The sheet was placed on the ground with 16 of its spot heights,
+# which then agree with the 2025 lidar to a median of 0.17 m (the lidar is lower).
+# `fcl` is the flood construction level: the 0.5% AEP (1:200-year) level plus 0.6 m of freeboard.
+# `aep_5` is the 5% AEP (1:20-year) flood level.
+[[published]]
+at = [400665, 5429740]
+fcl = 506.0
+aep_5 = 504.8
+[[published]]
+at = [401400, 5429920]
+fcl = 505.5
+aep_5 = 504.2
+[[published]]
+at = [401790, 5429275]
+fcl = 505.0
+aep_5 = 503.5
+
+[published_flows]          # Table 4.1 of the main report: instantaneous peaks with climate change, Kettle + Granby (m3/s)
+aep_5 = 981              # 561 + 420
+aep_half = 1368            # 783 + 585
+freeboard = 0.6
+
+[roughness]                # Manning's n, from the same report
+channel = 0.028            # calibrated value for the reach downstream of the Granby confluence
+floodplain = 0.06          # "woody wetlands" in Table 4.1 of its Appendix C; pasture there is 0.035, mixed forest 0.08

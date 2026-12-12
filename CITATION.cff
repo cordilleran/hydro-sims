@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "How Boothman's Oxbow fills: a HAND flood illustration for the Kettle River, Grand Forks, BC"
+type: software
+authors:
+  - family-names: Watt
+    given-names: Graham
+license: MIT
+date-released: "2026-12-12"
+repository-code: "https://github.com/cordilleran/boothmans-oxbow"
