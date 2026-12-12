@@ -60,6 +60,13 @@ def test_oxbow_is_dry_below_its_sill_and_wet_above(site):
     assert site.wetland_totals(site.sill + 0.05)[0] > 5
 
 
+def test_standing_water_is_perched_above_the_river(site):
+    pond = site.standing_water()
+    assert 0.3 < pond.sum() / 1e4 < 1.5 and not (pond & ~site.wetland).any()
+    assert site.config["standing_water"]["level"] > site.levels[0] + 1.5
+    assert not (pond & site.flood(site.sill - 0.05)[0]).any()
+
+
 def test_water_only_rises(site):
     low, high = site.flood(503.5)[0], site.flood(504.5)[0]
     assert not (low & ~high).any()

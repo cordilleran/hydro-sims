@@ -20,6 +20,11 @@ outline = [[401095, 5430120], [401085, 5429935], [401050, 5429890], [400990, 542
   [400600, 5429990], [400540, 5430050], [400560, 5430200], [400700, 5430310], [400860, 5430290], [401000, 5430150]]
 ring = [400750, 5430260]   # a point on the floor of the old channel
 
+[standing_water]           # flat water the lidar recorded in the oxbow on 4 July 2025, with the river about 2 m lower
+level = 501.9              # median of the two smooth patches: 501.90 m in the west arm, 501.85 m in the east
+tolerance = 0.05           # ground up to this far above the level is drawn as water
+min_area = 100             # smallest patch drawn (m2)
+
 [map]
 view = [400300, 401760, 5429260, 5430330]  # xmin, xmax, ymin, ymax
 years = [1997, 2006, 2017, 2018, 2020, 2021, 2022, 2023, 2024, 2025, 2026]  # peaks marked on the gauge: the last seven, and the largest since 1997

@@ -34,6 +34,7 @@ LABELS = [  # text, x, y, rotation
     ("Manly Meadows Road", 401235, 5429508, 0), ("Kettle River", 400900, 5429540, 0)]
 OFTEN = [(1, 2, "#c9e0f5", "once or twice"), (3, 5, "#98c5e8", "3 to 5 years"), (6, 13, "#5b9fd3", "6 to 13 years"),
          (14, 30, "#2470b3", "14 to 30 years"), (31, 60, "#0b3c78", "more than 30 years")]
+STANDING = "#17a2a2"
 STEP, FPS, HOLD, END_HOLD = 0.05, 8, 10, 32   # level step (m); frames a second; frames held at a marked level
 CREDIT = ("HAND model on 2025 LidarBC terrain; levels tied to NHC's 2023 floodplain maps for the RDKB. Simulated gauge: no instrument here.\n"
           "An illustration, not a flood map: not for design, regulation or emergency use. Map data: Province of BC (OGL-BC).")
@@ -94,8 +95,14 @@ def draw_places(ax, site, trees):
     ax.text(xmax - 45, ymin + 113, "N", color=INK, ha="center", fontsize=10, weight="bold", path_effects=halo)
 
 
+def draw_standing_water(ax, site):
+    pond = site.standing_water()
+    ax.imshow(np.ma.masked_where(~pond, pond), cmap=ListedColormap([STANDING]), extent=site.extent, interpolation="nearest")
+
+
 def draw_map(ax, site, shade, trees, wet, depth):
     draw_ground(ax, site, shade)
+    draw_standing_water(ax, site)
     water = ax.imshow(np.ma.masked_where(~wet, depth), cmap=WATER, vmin=0, vmax=4, extent=site.extent, alpha=0.85, interpolation="nearest")
     draw_places(ax, site, trees)
     return water
@@ -126,15 +133,15 @@ def frame(site, shade, trees, events, level):
     wet, depth = site.flood(level)
     image = draw_map(ax, site, shade, trees, wet, depth)
     draw_gauge(fig.add_axes([0.735, 0.1, 0.08, 0.8]), site, events, level)
-    fig.legend(handles=[Patch(color=CANOPY(0.6), label="trees over 3 m"), Patch(fill=False, edgecolor=PARK, lw=1.7, label="park boundary")],
-               loc="upper left", bbox_to_anchor=(0.012, 0.848), fontsize=8, facecolor="white", framealpha=0.8, edgecolor="none")
+    fig.legend(handles=[Patch(color=STANDING, label="standing water, July 2025"), Patch(color=CANOPY(0.6), label="trees over 3 m"), Patch(fill=False, edgecolor=PARK, lw=1.7, label="park boundary")],
+               loc="upper left", bbox_to_anchor=(0.012, 0.836), fontsize=8, facecolor="white", framealpha=0.8, edgecolor="none")
     scale = fig.colorbar(image, cax=fig.add_axes([0.03, 0.865, 0.13, 0.016]), orientation="horizontal", ticks=[0, 2, 4])
     scale.ax.set_title("water depth (m)", fontsize=8, color=INK, pad=3)
     scale.ax.tick_params(labelsize=8, colors=INK, length=2)
     area, volume = site.wetland_totals(flooded=(wet, depth))
     fig.text(0.012, 0.95, "How Boothman's Oxbow fills: Kettle River, Grand Forks, BC", fontsize=14, color=INK, weight="bold")
     fig.text(0.675, 0.95, f"river {level:.2f} m", fontsize=11, color=INK, ha="right")
-    state = f"{area:.1f} ha wet, {volume:,.0f} thousand m³" if level >= site.sill else "no river water: the river is below the outlet sill"
+    state = f"{area:.1f} ha wet, {volume:,.0f} thousand m³" if level >= site.sill else "standing water only: the river is below the outlet sill"
     fig.text(0.665, 0.0845, f"Inside the oxbow (yellow): {state}", fontsize=10, color="white", weight="bold", ha="right",
              bbox=dict(facecolor="#222222", alpha=0.65, lw=0, pad=4))
     fig.text(0.012, 0.015, CREDIT, fontsize=8, color=GREY)
@@ -204,9 +211,10 @@ def map_how_often(site):
     draw_ground(ax, site, hillshade(site))
     shown = np.ma.masked_where((years == 0) | ~site.valid, years)
     ax.imshow(shown, cmap=colors, norm=norm, extent=site.extent, alpha=0.85, interpolation="nearest")
+    draw_standing_water(ax, site)
     draw_places(ax, site, canopy())
     handles = [Patch(color=c, label=name) for *_, c, name in reversed(OFTEN)]
-    handles += [Patch(facecolor="#d9d9d9", label="not reached"), Patch(color=CANOPY(0.6), label="trees over 3 m, 2025"),
+    handles += [Patch(facecolor="#d9d9d9", label="not reached"), Patch(color=STANDING, label="standing water, July 2025"), Patch(color=CANOPY(0.6), label="trees over 3 m, 2025"),
                 Patch(fill=False, edgecolor=PARK, lw=1.7, label="park boundary"), Patch(fill=False, edgecolor=OUTLINE, ls="--", label="oxbow outline")]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.823, 0.92), fontsize=9, frameon=False, title="River reached it in",
                alignment="left", title_fontproperties=dict(weight="bold", size=10))

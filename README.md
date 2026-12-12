@@ -10,7 +10,9 @@ A small flood model of [Boothman's Oxbow Provincial Park](https://bcparks.ca/boo
 
 ## What it shows
 
-The oxbow is a meander the river left behind (dashed yellow). Its floor lies below its outlet, so river water stays out until the river tops the outlet sill, at about 503.1 m. Then the old channel floods.
+The oxbow is a meander the river left behind (dashed yellow). Its floor lies below its outlet, so the river stays out until it tops the outlet sill, at about 503.1 m. Then the old channel floods.
+
+**The oxbow is rarely dry.** The lowest ground usually holds standing water. The lidar recorded it on 4 July 2025 as two flat patches at about 501.9 m, roughly 2 m above the river beside them. They are drawn in teal. The lidar shows about 0.7 ha; reeds hide the rest, and the depth is not known.
 
 - The river reaches the sill at about 690 m³/s, the combined flow of the Granby River and the Kettle River near Ferry.
 - In the simulated record, daily flows passed the sill in 13 of the 60 years from 1967 to 2026, for 48 days in all. Thirteen of those days were in 2018.
@@ -32,7 +34,7 @@ The grid behind it is [`outputs/years_reached.tif`](outputs/years_reached.tif): 
 
 The river is only part of the oxbow's water:
 
-- **Pumping.** The park's [2009 management direction statement](https://nrs.objectstore.gov.bc.ca/kuwyyf/boothmans_oxbow_pk_mds_20090928_690efa2fe8.pdf) says that oxbow levels depended historically on seasonal flooding, were declining as the Kettle River realigned, and were topped up in most years by a Ducks Unlimited Canada pump. I do not know how it is run today.
+- **Pumping.** The park's [2009 management direction statement](https://nrs.objectstore.gov.bc.ca/kuwyyf/boothmans_oxbow_pk_mds_20090928_690efa2fe8.pdf) says that oxbow levels depended historically on seasonal flooding, were declining as the Kettle River realigned, and were topped up by a Ducks Unlimited Canada pump: as described in the park plan, in most years, but this may depend on the capacity and condition of the equipment. It has not run in some recent years.
 - **A water licence.** The provincial register lists a conservation storage licence on the Kettle River beside the outlet (C053824, priority 1979) for about 37,000 m³ a year. I read it in the [Water Rights Licences layer](https://catalogue.data.gov.bc.ca/dataset?q=water+rights+licences) on 12 December 2026; it is not in this repository. For scale, the model holds about 58,000 m³ in the oxbow when the river just tops the sill.
 - **Groundwater, rain and snowmelt** are not in the model. The floor can be wet when the map says the river did not reach it.
 
@@ -55,7 +57,7 @@ The next step is to compare it with dated photos of high water near the site.
 
 ## Limits
 
-- **No time and no momentum.** Each frame is a still surface. The oxbow fills at once when the sill is passed; really it would take time, and a short peak might not fill it. It also drains at once, where water would in fact pond below the sill.
+- **No time and no momentum.** Each frame is a still surface. The oxbow fills at once when the sill is passed; really it would take time, and a short peak might not fill it. It also drains at once, where water would in fact pond below the sill. The standing water is drawn at one level, from one day; in reality it rises and falls.
 - **The sill is one low spot on a 1 m lidar grid.** A culvert, a ditch or a few centimetres of error would change when the oxbow connects.
 - **Two surveys, 0.17 m apart.** Ground heights printed on NHC's sheet are a median of 0.17 m higher than the 2025 lidar at the same places. Their flood levels are used as published, with no adjustment.
 - **Flows are added, not routed.** The two gauges rarely peak in the same hour, and creeks between them and the site are left out. The published design flows are added the same way.

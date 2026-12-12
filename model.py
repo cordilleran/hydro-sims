@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import rasterio
 from matplotlib.path import Path as Outline
+from scipy import ndimage
 
 import hand
 
@@ -48,6 +49,14 @@ class Site:
         w = (level - known[i]) / (known[i + 1] - known[i])  # outside the range the end pair is extended
         profile = (1 - w) * self.profiles[i] + w * self.profiles[i + 1]
         return np.where(self.net.river, np.interp(self.along, self.station, profile), np.nan)
+
+    def standing_water(self):
+        """Cells where the lidar recorded still water inside the wetland. The water's depth is unknown: lidar sees its surface."""
+        pond = self.config["standing_water"]
+        low = self.wetland & (self.z < pond["level"] + pond["tolerance"])
+        label, n = ndimage.label(low, structure=hand.EIGHT)
+        size = np.bincount(label.ravel(), minlength=n + 1)
+        return low & (size[label] >= pond["min_area"])
 
     def flood(self, level):
         return hand.flood(self.z, self.net, self.river_surface(level), self.valid)
