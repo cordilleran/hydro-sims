@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "How Boothman's Oxbow fills: a HAND flood illustration for the Kettle River, Grand Forks, BC"
+title: "hydro-sims: small, fast models of well studied rivers"
 type: software
 authors:
   - family-names: Watt
