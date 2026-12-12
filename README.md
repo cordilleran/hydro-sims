@@ -12,7 +12,7 @@ A small flood model of [Boothman's Oxbow Provincial Park](https://bcparks.ca/boo
 
 The oxbow is a meander the river left behind (dashed yellow). Its floor lies below its outlet, so the river stays out until it tops the outlet sill, at about 503.1 m. Then the old channel floods.
 
-**The oxbow is rarely dry.** The lowest ground usually holds standing water. The lidar recorded it on 4 July 2025 as two flat patches at about 501.9 m, roughly 2 m above the river beside them. They are drawn in teal. The lidar shows about 0.7 ha; reeds hide the rest, and the depth is not known.
+**The oxbow is rarely dry.** The lowest ground usually holds standing water. The lidar recorded it on 4 July 2025 as two flat patches at about 501.9 m, roughly 2 m above the river beside them. They are drawn in teal. The lidar shows about 0.7 ha; reeds hide the rest, and the depth is not known. The level changes a lot from year to year: the province's July 2018 lidar, flown about two months after that year's flood, shows one continuous pond of about 4 ha, roughly 0.7 m higher.
 
 - The river reaches the sill at about 690 m³/s, the combined flow of the Granby River and the Kettle River near Ferry.
 - In the simulated record, daily flows passed the sill in 13 of the 60 years from 1967 to 2026, for 48 days in all. Thirteen of those days were in 2018.
@@ -22,7 +22,7 @@ The oxbow is a meander the river left behind (dashed yellow). Its floor lies bel
 
 ![The simulated gauge, 1967 to 2026](outputs/simulated_gauge.png)
 
-**There is no gauge at the oxbow.** The levels are simulated. The flows are measured upstream, at Grand Forks and near Ferry, Washington.
+**There is no gauge at the oxbow.** The levels are simulated. The flows are measured upstream, at Grand Forks and near Ferry, Washington. The record starts in 1967, when daily flows are available at both. A longer record exists downstream, on the Kettle River near Laurier, from 1929. It is not used here: the river corridor has changed since then, so going further back on today's ground would add even more uncertainty.
 
 ## How often the river reaches each spot
 
@@ -59,7 +59,7 @@ The next step is to compare it with dated photos of high water near the site.
 
 - **No time and no momentum.** Each frame is a still surface. The oxbow fills at once when the sill is passed; really it would take time, and a short peak might not fill it. It also drains at once, where water would in fact pond below the sill. The standing water is drawn at one level, from one day; in reality it rises and falls.
 - **The sill is one low spot on a 1 m lidar grid.** A culvert, a ditch or a few centimetres of error would change when the oxbow connects.
-- **Two surveys, 0.17 m apart.** Ground heights printed on NHC's sheet are a median of 0.17 m higher than the 2025 lidar at the same places. Their flood levels are used as published, with no adjustment.
+- **Two lidar surveys, about 0.17 m apart.** NHC used the province's July 2018 lidar; this model uses the 2025 survey. On open, flat ground in this window the 2018 survey is a median of 0.18 m higher, and on roads 0.16 m, which accounts for the 0.17 m difference at the ground heights printed on NHC's sheet. I do not know which survey is closer to the truth. NHC's flood levels are used as published, with no adjustment. Raising the sill by 0.17 m, to match the 2018 survey, gives 10 years instead of 13.
 - **Flows are added, not routed.** The two gauges rarely peak in the same hour, and creeks between them and the site are left out. The published design flows are added the same way.
 - **Peaks.** Bars run from the highest daily mean to the instantaneous peak. The instantaneous peak is measured at both gauges for 1997, 2006, 2017, 2018 and 2020. For other years it is the daily mean times 1.08, the average ratio for those five.
 - **Design floods include climate change,** as in the NHC report (flows raised by 4% at 5% AEP and 15% at 0.5% AEP on the Kettle, and by 5% and 17% on the Granby). The top dashed line adds their 0.6 m of freeboard to the 0.5% AEP (1:200-year) level.
@@ -94,7 +94,7 @@ python -m pytest        # checks on a made-up valley and on this site
 
 ## Sources
 
-- **Terrain and canopy:** LidarBC, Province of British Columbia.
+- **Terrain and canopy:** LidarBC, Province of British Columbia: the 2025 survey. The 2018 survey is used only for the comparisons in this README.
 - **Map layers:** park boundary (Tantalis) and roads and trail (Digital Road Atlas), from the BC Data Catalogue.
 - **Flows:** Water Survey of Canada 08NN002, Granby River at Grand Forks; US Geological Survey 12401500, Kettle River near Ferry.
 - **Flood levels, design flows, roughness and peak flows:** Northwest Hydraulic Consultants Ltd. (2023). *Regional District of Kootenay Boundary – Floodplain Mapping for Boundary Region: Kettle River – Carson Townsite to Cascade Falls.* Final Report, Rev. 2, 13 March 2023.

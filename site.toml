@@ -34,7 +34,8 @@ flow_m3s = 34              # Granby + Kettle near Ferry on 4 July 2025, the firs
 
 # Levels read from sheet 4 of 7, "Floodplain Mapping of the Kettle River, Carson to Cascade Falls" (NHC for the RDKB,
 # 13 March 2023). `at` is where the isoline crosses the river. The sheet was placed on the ground with 16 of its spot heights,
-# which then agree with the 2025 lidar to a median of 0.17 m (the lidar is lower).
+# which then agree with the 2025 lidar to a median of 0.17 m (the lidar is lower). NHC used the 2018 provincial lidar, which is
+# a median of 0.18 m higher than 2025 on open, flat ground here.
 # `fcl` is the flood construction level: the 0.5% AEP (1:200-year) level plus 0.6 m of freeboard.
 # `aep_5` is the 5% AEP (1:20-year) flood level.
 [[published]]
