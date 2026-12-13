@@ -55,7 +55,10 @@ Before scaling, the rating gives 1,435 m³/s at NHC's 0.5% AEP (1:200-year) leve
 
 By eye, the outer edge of the model's 0.5% AEP flood follows the edge of flooding on NHC's sheet 4. The model leaves two places dry that their sheet maps as flooded: the high centre of the oxbow loop, and part of the field south of the river beside Manly Meadows Road.
 
-The next step is to compare it with dated photos of high water near the site.
+### Next to investigate
+
+- **The culvert at the outlet.** The oxbow's outlet has a culvert, which the model leaves out. If it lets river water in below the sill, the oxbow would join the river at lower flows, and in more years than the 13 counted here. Its level, size and condition are not known yet.
+- **Dated photos of high water** near the site, to compare with the modelled flood.
 
 ## Limits
 
